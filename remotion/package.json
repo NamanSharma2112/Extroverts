@@ -1,0 +1,25 @@
+{
+  "name": "remotion-video-template",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Remotion recreation of a reference video template.",
+  "scripts": {
+    "dev": "remotion studio",
+    "studio": "remotion studio",
+    "render": "remotion render Template out/video.mp4",
+    "still": "remotion still Template out/frame.png",
+    "typecheck": "tsc --noEmit",
+    "upgrade": "remotion upgrade"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.512",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "remotion": "4.0.512"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "typescript": "^5.9.3"
+  }
+}
