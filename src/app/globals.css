@@ -1,0 +1,127 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-ink-900 text-cream font-sans antialiased;
+    /* Ambient nightlife wash sitting behind every screen. */
+    background-image:
+      radial-gradient(
+        62rem 40rem at 12% -8%,
+        rgba(124, 58, 237, 0.26),
+        transparent 65%
+      ),
+      radial-gradient(
+        52rem 38rem at 96% 6%,
+        rgba(255, 61, 139, 0.2),
+        transparent 62%
+      ),
+      radial-gradient(
+        58rem 44rem at 50% 108%,
+        rgba(217, 70, 239, 0.16),
+        transparent 68%
+      );
+    background-attachment: fixed;
+  }
+
+  /* Keep the focus ring purposeful: visible for keyboards, quiet for mice. */
+  :focus-visible {
+    @apply outline-none ring-2 ring-fuchsia/70 ring-offset-2 ring-offset-ink-900;
+  }
+
+  /* Firefox renders <option> against the OS palette unless told otherwise. */
+  select option {
+    @apply bg-ink-700 text-cream;
+  }
+
+  input::-webkit-outer-spin-button,
+  input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  input[type="number"] {
+    -moz-appearance: textfield;
+  }
+
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #f6f3ff;
+    -webkit-box-shadow: 0 0 0 1000px #1b1230 inset;
+    caret-color: #f6f3ff;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-brand-grad bg-clip-text text-transparent;
+  }
+
+  /* Film grain over the hero art so flat gradients read as photographic. */
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.3;
+    mix-blend-mode: soft-light;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  }
+
+  .scrollbar-slim {
+    scrollbar-width: thin;
+    scrollbar-color: #4a3370 transparent;
+  }
+
+  .scrollbar-slim::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  .scrollbar-slim::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-slim::-webkit-scrollbar-thumb {
+    background-color: #4a3370;
+    border-radius: 999px;
+  }
+
+  /* Mobile browsers report 100vh including chrome that later slides away. */
+  .min-h-screen-safe {
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
+  .h-screen-safe {
+    height: 100vh;
+    height: 100dvh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
